@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { resolveShareLink } from "@/lib/quiz/share";
-import { getExplanation, getAxisLabel, AXIS_INFO } from "@/lib/quiz/scoring";
+import { getExplanation, getAxisLabel, AXIS_INFO, AXIS_SUMMARY } from "@/lib/quiz/scoring";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -46,6 +46,7 @@ export async function GET(request: NextRequest) {
         ([axis, score]) => ({
           axis,
           name: AXIS_INFO[axis].name,
+          summary: AXIS_SUMMARY[axis],
           score,
           label: getAxisLabel(axis, score),
           highLabel: AXIS_INFO[axis].highLabel,

@@ -27,7 +27,8 @@ export default function MethodologyPage() {
             The assessment summarizes answers across six dimensions: Social Attunement, Empathy,
             Self-Orientation, Conscientiousness, Agency, and Reactivity. The current sets of questionnaires
             map responses onto scores from 1 to 10. A score is a summary of answers, not a diagnosis,
-            a percentile, or a ranking of a person’s worth. Neither end of an axis is inherently better.
+            a percentile, or a ranking of a person’s worth. Both directions have value,
+            though the extremes can carry real costs.
           </p>
         </section>
 

@@ -39,10 +39,9 @@ were verified denied during migration.
 
 The full manuscript files were removed from `main` and its reachable history on
 September 20, 2026, after private backups were verified. The manuscript-bearing
-PR merge ref was refreshed onto clean history. GitHub still served old commit
-URLs afterward; a Support request has been submitted for the remaining cached
-or orphaned copies. Exposure is not fully resolved until GitHub removes those
-copies or confirms the available remedy.
+PR merge ref was refreshed onto clean history. GitHub has since
+removed the old copies: on December 28, 2026, the former commit URLs and raw file
+URLs all returned 404.
 
 Collaborators with the old history should preserve their uncommitted work and
 start from a fresh clone, or carefully rebase only their own changes onto the

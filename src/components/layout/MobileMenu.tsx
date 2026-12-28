@@ -68,7 +68,6 @@ export default function MobileMenu({
                   How Others See You
                 </Link>
               )}
-              <span className={greyedClass}>+ Tools &amp; Actions</span>
             </div>
           </div>
 

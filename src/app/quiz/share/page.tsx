@@ -26,6 +26,7 @@ const PersonalityOrb = dynamic(
 interface AxisResult {
   axis: string;
   name: string;
+  summary: string;
   score: number;
   label: string;
   highLabel: string;
@@ -156,6 +157,7 @@ function ShareContent() {
                 <span className="text-sm font-bold text-foreground/80">{ar.name}</span>
                 <span className="text-sm text-foreground/50">{ar.score}</span>
               </div>
+              <p className="-mt-1 mb-2 text-sm text-foreground/60">{ar.summary}</p>
               <div className="relative h-1.5 rounded-full bg-foreground/10">
                 <div
                   className="absolute top-0 left-0 h-full rounded-full bg-foreground/40 transition-all duration-500"
@@ -171,9 +173,12 @@ function ShareContent() {
         </div>
       )}
 
-      <div className="mt-8 rounded-xl bg-black/30 border border-white/10 p-5 text-white/95 leading-relaxed">
-        <p>{result.explanation}</p>
-      </div>
+      {/* Older results have an Empathy score only, so they keep its description. */}
+      {!result.axisResults && (
+        <div className="mt-8 rounded-xl bg-black/30 border border-white/10 p-5 text-white/95 leading-relaxed">
+          <p>{result.explanation}</p>
+        </div>
+      )}
 
       <a
         href="/quiz"

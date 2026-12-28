@@ -95,6 +95,17 @@ export const AXIS_INFO: Record<keyof AxisScores, { name: string; highLabel: stri
 };
 // Pole and band labels match Appendix 1 of the book (Oct 11, 2026).
 
+// What each axis describes, in one line. Shown to people opening a shared
+// result, who may not know the framework.
+export const AXIS_SUMMARY: Record<keyof AxisScores, string> = {
+  social_attunement: "How much social information they pick up",
+  empathy: "How much other people's suffering matters to them",
+  self_orientation: "Whose interests their choices tend to serve",
+  conscientiousness: "How they balance planning and impulse",
+  agency: "Whether they tend to lead or defer",
+  reactivity: "How strongly they respond emotionally",
+};
+
 export function getLabel(score: number): string {
   return getAxisLabel("empathy", score);
 }

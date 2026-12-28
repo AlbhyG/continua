@@ -96,7 +96,8 @@ export default function OrbDemoPage() {
         </p>
         <p className="mt-3 text-[15px] leading-[1.6] text-gray-500 italic max-w-[680px]">
           This is a way to see how the dimensions interact, not a measure of anyone.
-          Your own orb comes from the Continua assessment, coming soon.
+          To see your own orb,{' '}
+          <Link href="/quiz" className="underline underline-offset-2">take the assessment</Link>.
         </p>
       </section>
 

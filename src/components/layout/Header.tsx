@@ -155,9 +155,6 @@ export default function Header() {
                     {() => <Link href="/others" className={menuItemClass}>How Others See You</Link>}
                   </MenuItem>
                 )}
-                <MenuItem disabled>
-                  {() => <span className={greyedItemClass}>+ Tools &amp; Actions</span>}
-                </MenuItem>
               </MenuItems>
             </Menu>
 
