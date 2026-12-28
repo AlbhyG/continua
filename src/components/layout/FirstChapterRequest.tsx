@@ -220,6 +220,7 @@ function SampleRequestPanel({
 // The button and its pop-up panel. `buttonClassName` sets the desktop or phone look.
 export function FirstChapterPopover({
   buttonClassName,
+  inline = false,
   portalReady,
   signedInEmail,
   state,
@@ -227,6 +228,7 @@ export function FirstChapterPopover({
   onSuccess,
 }: {
   buttonClassName: string
+  inline?: boolean // words in a sentence, not a button in the header
   portalReady: boolean
   signedInEmail: string | null
   state: ContactFormState
@@ -234,7 +236,7 @@ export function FirstChapterPopover({
   onSuccess: (message: string) => void
 }) {
   return (
-    <Popover className="relative">
+    <Popover as={inline ? 'span' : 'div'} className="relative">
       <PopoverButton className={buttonClassName}>Get the First Chapter</PopoverButton>
       {portalReady && (
         <Portal>
@@ -242,7 +244,7 @@ export function FirstChapterPopover({
         </Portal>
       )}
       <PopoverPanel
-        anchor="bottom end"
+        anchor={inline ? 'bottom start' : 'bottom end'}
         className="z-[100] mt-2 w-[280px] rounded-xl bg-white/95 backdrop-blur-xl shadow-lg ring-2 ring-black/10"
       >
         {({ close }) => (

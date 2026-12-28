@@ -4,7 +4,7 @@ import { useRef, useState } from 'react'
 import { Dialog, DialogBackdrop, DialogPanel, DialogTitle } from '@headlessui/react'
 import { contactInquiryAction } from '@/app/actions/contact-inquiry'
 
-export default function ContactInquiry({ compact = false }: { compact?: boolean }) {
+export default function ContactInquiry({ compact = false, asLink = false }: { compact?: boolean; asLink?: boolean }) {
   const [open, setOpen] = useState(false)
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -38,7 +38,7 @@ export default function ContactInquiry({ compact = false }: { compact?: boolean 
   }
 
   return <>
-    <button type="button" onClick={() => { setOpen(true); setSent(false); setError(null) }} className={`whitespace-nowrap rounded-full border border-accent/40 font-semibold text-accent hover:bg-accent/5 ${compact ? 'px-3 py-1 text-xs' : 'px-4 py-2 text-sm'}`}>Contact Me</button>
+    <button type="button" onClick={() => { setOpen(true); setSent(false); setError(null) }} className={asLink ? 'cursor-pointer font-semibold underline underline-offset-4' : `whitespace-nowrap rounded-full border border-accent/40 font-semibold text-accent hover:bg-accent/5 ${compact ? 'px-3 py-1 text-xs' : 'px-4 py-2 text-sm'}`}>Contact Me</button>
     <Dialog open={open} onClose={() => { if (!busy) setOpen(false) }} className="relative z-[110]">
       <DialogBackdrop className="fixed inset-0 bg-black/30 backdrop-blur-sm" />
       <div className="fixed inset-0 overflow-y-auto p-4">

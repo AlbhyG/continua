@@ -106,6 +106,16 @@ export const AXIS_SUMMARY: Record<keyof AxisScores, string> = {
   reactivity: "How strongly they respond emotionally",
 };
 
+// The same, addressed to the reader (the Help page).
+export const AXIS_SUMMARY_YOU: Record<keyof AxisScores, string> = {
+  social_attunement: "how much social information you pick up",
+  empathy: "how much other people’s suffering matters to you",
+  self_orientation: "whose interests your choices tend to serve",
+  conscientiousness: "how you balance planning and impulse",
+  agency: "whether you tend to lead or defer",
+  reactivity: "how strongly you respond emotionally",
+};
+
 export function getLabel(score: number): string {
   return getAxisLabel("empathy", score);
 }
