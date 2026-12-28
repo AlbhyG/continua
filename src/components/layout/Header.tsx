@@ -166,6 +166,9 @@ export default function Header() {
             <Link href="/about" className={navLinkClass}>
               About
             </Link>
+            <Link href="/help" className={navLinkClass}>
+              Help
+            </Link>
             <AccountButton />
 
             <FirstChapterPopover

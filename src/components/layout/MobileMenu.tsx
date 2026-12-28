@@ -71,8 +71,11 @@ export default function MobileMenu({
             </div>
           </div>
 
-          <Link href="/about" onClick={onClose} className={sectionClass}>
+          <Link href="/about" onClick={onClose} className={`${sectionClass} block py-3`}>
             About
+          </Link>
+          <Link href="/help" onClick={onClose} className={`${sectionClass} block py-3`}>
+            Help
           </Link>
           <div className="mt-8">
             <AccountButton mobile onNavigate={onClose} />
