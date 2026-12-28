@@ -78,9 +78,9 @@ export default function MethodologyPage() {
             about a relationship, employment, or anything else consequential.
           </p>
           <p>
-            A dedicated two-person comparison feature with mutual consent is planned but is not
-            available yet. Do not assume the existing individual-result sharing control provides
-            those planned consent or revocation protections.
+            You can compare your results with someone you know. Both of you must agree before either
+            sees anything, and either of you can end the comparison at any time. Sharing a result by
+            link is different: anyone with the link can see that result until you turn sharing off.
           </p>
         </section>
 
