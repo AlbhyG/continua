@@ -26,6 +26,10 @@ type QuizResult = {
   questionnaire_id: number
   score: number
   scores: Partial<AxisScores> | null
+  // This attempt's own scores and the attempt it was combined with
+  // (migration 00032). Older results have neither.
+  attempt_scores?: Partial<AxisScores> | null
+  combined_with_result_id?: number | null
   taken_at: string
 }
 
@@ -47,7 +51,7 @@ export default async function MyContinuaPage({
       supabase.rpc('consume_first_login_welcome'),
       supabase
         .from('people')
-        .select('id,name,quiz_results(id,questionnaire_id,score,scores,taken_at)')
+        .select('id,name,quiz_results(id,questionnaire_id,score,scores,attempt_scores,combined_with_result_id,taken_at)')
         .eq('owner_user_id', user.id)
         .eq('is_self', true)
         .order('taken_at', { referencedTable: 'quiz_results', ascending: false })
@@ -168,7 +172,11 @@ export default async function MyContinuaPage({
                   Each line tracks one coordinate on the 1–10 scale, oldest to newest.
                 </p>
                 <div className="mt-5">
-                  <HistoryChart data={[...quizResults].reverse()} />
+                  <HistoryChart
+                    data={[...quizResults]
+                      .reverse()
+                      .map((r) => ({ ...r, scores: r.attempt_scores ?? r.scores }))}
+                  />
                 </div>
               </section>
             ) : (
@@ -180,7 +188,9 @@ export default async function MyContinuaPage({
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {quizResults.map((result) => {
-                const scores = result.scores ?? { empathy: result.score }
+                // Each card shows that assessment's own answers; a combined
+                // headline score is on its result page.
+                const scores = result.attempt_scores ?? result.scores ?? { empathy: result.score }
 
                 return (
                   <article key={result.id} className="glass-card-interactive p-5">
@@ -221,6 +231,11 @@ export default async function MyContinuaPage({
                     {!result.scores && (
                       <p className="mt-3 text-xs text-foreground/50">
                         Legacy result — empathy score only
+                      </p>
+                    )}
+                    {result.combined_with_result_id && (
+                      <p className="mt-3 text-xs text-foreground/50">
+                        Its result page combines it with the assessment before it.
                       </p>
                     )}
                     </Link>

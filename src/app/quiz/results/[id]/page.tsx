@@ -56,11 +56,7 @@ function ResultView({ resultId, result }: { resultId: string; result: ResultData
 
   async function takeAnother() {
     const res = await fetch("/quiz/api/random");
-    if (!res.ok) {
-      const data = await res.json().catch(() => null);
-      if (data?.error === "all_completed") alert("You've completed all available questionnaires!");
-      return;
-    }
+    if (!res.ok) return;
     const { id } = await res.json();
     router.push(`/quiz/take/${id}`);
   }
@@ -76,6 +72,16 @@ function ResultView({ resultId, result }: { resultId: string; result: ResultData
       <div className="mt-6">
         <AssessmentLimitations />
       </div>
+      {result.combinedWith && (
+        <p className="mt-6 rounded-xl bg-white/70 px-4 py-3 text-sm text-foreground/80">
+          These scores combine this assessment with the one you took on{" "}
+          {new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric" }).format(
+            new Date(result.combinedWith.takenAt)
+          )}
+          , which makes them steadier than either one alone.
+          {result.signedIn && " My Continua shows each assessment’s own scores."}
+        </p>
+      )}
       <ScoreDisplay result={result} />
 
       <ComparisonInviteNotice result={result} />

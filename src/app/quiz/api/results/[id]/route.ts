@@ -78,6 +78,17 @@ export async function GET(
     };
   });
 
+  // When this score combines two attempts, say which earlier one (its date).
+  let combinedWith: { resultId: number; takenAt: string } | null = null;
+  if (row.combined_with_result_id) {
+    const { data: earlier } = await admin
+      .from("quiz_results")
+      .select("id, taken_at")
+      .eq("id", row.combined_with_result_id)
+      .maybeSingle();
+    if (earlier) combinedWith = { resultId: earlier.id, takenAt: earlier.taken_at };
+  }
+
   const activeShareCount = await countShareLinks(row.id, admin);
   const canShare = await isShareableResult(row.person_id ?? null, admin);
   // True only for the person who took it (by account or this browser), not
@@ -97,6 +108,7 @@ export async function GET(
     earlierCount,
     scores,
     axisResults,
+    combinedWith,
     activeShareCount,
     canShare,
     isOwner,

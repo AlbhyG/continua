@@ -22,10 +22,6 @@ function QuizLandingContent() {
     setLoading(true);
     const res = await fetch("/quiz/api/random");
     if (!res.ok) {
-      const data = await res.json();
-      if (data.error === "all_completed") {
-        alert("All available assessments have been completed.");
-      }
       setLoading(false);
       return;
     }

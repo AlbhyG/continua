@@ -32,6 +32,9 @@ export async function storeResult(
     userId?: string | null
     personId?: string | null
     supabase?: SupabaseClient
+    attemptScores?: AxisScores
+    answers?: number[]
+    combinedWithResultId?: number | null
   }
 ): Promise<number> {
   const supabase = options?.supabase ?? getSupabase();
@@ -44,6 +47,9 @@ export async function storeResult(
       scores,
       user_id: options?.userId ?? null,
       person_id: options?.personId ?? null,
+      attempt_scores: options?.attemptScores ?? scores,
+      answers: options?.answers ?? null,
+      combined_with_result_id: options?.combinedWithResultId ?? null,
     })
     .select("id")
     .single();
@@ -74,7 +80,7 @@ export async function getResultById(
   const supabase = options.supabase ?? getSupabase();
   const { data } = await supabase
     .from("quiz_results")
-    .select("id, anonymous_token, user_id, person_id, questionnaire_id, score, scores, taken_at")
+    .select("id, anonymous_token, user_id, person_id, questionnaire_id, score, scores, taken_at, combined_with_result_id")
     .eq("id", resultId)
     .single();
 

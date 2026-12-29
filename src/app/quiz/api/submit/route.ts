@@ -5,6 +5,7 @@ import { calculateScores, getAxisLabel, AXIS_INFO } from "@/lib/quiz/scoring";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { countEarlierResults } from "@/lib/quiz/earlier-count";
+import { combineScores, findPreviousAttempt, ownScores, shouldCombine } from "@/lib/quiz/attempts";
 
 export async function POST(request: NextRequest) {
   const body = await request.json();
@@ -45,9 +46,12 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const scores = calculateScores(answers, questionnaire.questions);
+  const attemptScores = calculateScores(answers, questionnaire.questions);
+  // Filled in below, once we know whose attempt this is: combined with the
+  // attempt just before it when that one was within 60 days on the other set.
+  let scores = attemptScores;
 
-  const axisResults = Object.entries(scores).map(([key, score]) => {
+  const buildAxisResults = () => Object.entries(scores).map(([key, score]) => {
     const axis = key as keyof typeof AXIS_INFO;
     return {
       axis,
@@ -93,6 +97,17 @@ export async function POST(request: NextRequest) {
   }
 
   await ensureUser(anonymousToken, admin);
+
+  const previous = await findPreviousAttempt(admin, {
+    personId: ownedPersonId,
+    anonymousToken: ownedPersonId ? null : anonymousToken,
+  });
+  let combinedWith: { resultId: number; takenAt: string } | null = null;
+  if (shouldCombine(previous, questionnaireId)) {
+    scores = combineScores(attemptScores, ownScores(previous)!);
+    combinedWith = { resultId: previous.id, takenAt: previous.taken_at };
+  }
+
   const resultId = await storeResult(
     anonymousToken,
     questionnaireId,
@@ -102,6 +117,9 @@ export async function POST(request: NextRequest) {
       userId: user?.id ?? null,
       personId: ownedPersonId,
       supabase: admin,
+      attemptScores,
+      answers,
+      combinedWithResultId: combinedWith?.resultId ?? null,
     }
   );
 
@@ -111,7 +129,8 @@ export async function POST(request: NextRequest) {
     resultId,
     earlierCount,
     scores,
-    axisResults,
+    axisResults: buildAxisResults(),
+    combinedWith,
     activeShareCount: 0,
     canShare: true,
     signedIn: Boolean(user),

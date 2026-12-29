@@ -22,6 +22,8 @@ export interface ResultData {
   personName?: string | null;
   // Other saved results for the same signed-in person.
   earlierCount?: number;
+  // Set when this score combines this attempt with the one just before it.
+  combinedWith?: { resultId: number; takenAt: string } | null;
 }
 
 // Tell the header's "See Results" which result is the latest (or that there is none).

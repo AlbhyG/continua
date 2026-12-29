@@ -140,7 +140,7 @@ export default function HelpPage() {
             <p>All 36 statements need an answer. Scroll back up to look for one you missed.</p>
           </Question>
           <Question id="can-i-take-it-more-than-once" q="Can I take it more than once?">
-            <p>Yes, and it’s worth doing. There are 30 versions, so you’ll usually see different statements each time. If you’re signed in, <A href="/my-continua">My Continua</A> shows how your scores change.</p>
+            <p>Yes. Everyone starts with the same 36 statements, and a retake uses a second set. If you retake within 60 days, your result combines both assessments, which makes the scores steadier. After 60 days, a new assessment stands on its own, so real change shows. If you’re signed in, <A href="/my-continua">My Continua</A> shows each assessment’s own scores over time.</p>
           </Question>
           <Question id="i-took-it-before-signing-in-is-my-result-lost" q="I took it before signing in. Is my result lost?">
             <p>No. Sign in using the same browser on the same device, and your result is added to your account automatically.</p>
@@ -161,7 +161,7 @@ export default function HelpPage() {
             <p>It’s a picture of your six scores as one sphere of blended color. Each color stands for one end of an axis, and the more you lean that way, the more of it shows. To see how it works, open <A href="/famous-figures">Famous Archetypal Figures</A> and choose <strong>How an orb works</strong>.</p>
           </Question>
           <Question id="my-scores-changed-is-something-wrong" q="My scores changed. Is something wrong?">
-            <p>No. Answers shift with mood, stress and circumstances, and each version uses different statements. Look at the pattern over several assessments, not one number.</p>
+            <p>No. Answers shift with mood, stress and circumstances, and a retake uses a different set of statements. That’s why a retake within 60 days is combined with the assessment before it. Look at the pattern over several assessments, not one number.</p>
           </Question>
           <Question id="is-this-a-psychological-test-or-a-diagnosis" q="Is this a psychological test or a diagnosis?">
             <p>No. It’s a tool for self-reflection and conversation. It has not been clinically validated and is no substitute for professional advice. Please don’t use it to make decisions about hiring, treatment or whether to stay in a relationship.</p>
@@ -206,7 +206,7 @@ export default function HelpPage() {
             <p>No. It shows where you’re alike and where you differ. What you do with that is up to the two of you.</p>
           </Question>
           <Question id="what-happens-if-one-of-us-takes-the-assessment-again" q="What happens if one of us takes the assessment again?">
-            <p>The comparison updates. It always uses each person’s most recent assessment.</p>
+            <p>The comparison updates. It always uses each person’s most recent result, which combines their last two assessments if they were within 60 days of each other.</p>
           </Question>
           <Question id="how-do-i-end-a-comparison" q="How do I end a comparison?">
             <p>Choose <strong>End</strong> beside it on the <A href="/compare/people">Comparisons</A> page. It disappears for both of you right away.</p>

@@ -1,26 +1,38 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getCompletedIds } from "@/lib/quiz/db";
-import { getRandomUncompletedId } from "@/lib/quiz/questionnaires";
+import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { findPreviousAttempt, nextQuestionnaireId, FIRST_SET } from "@/lib/quiz/attempts";
 
+// Which question set to take next. (The route keeps its old name; it no
+// longer picks at random.) Everyone starts on set 1, and each later attempt
+// alternates between sets 1 and 2. See src/lib/quiz/attempts.ts.
 export async function GET(request: NextRequest) {
-  const token = request.cookies.get("anonymous_token")?.value;
-  if (!token) {
-    const id = getRandomUncompletedId([]);
-    if (id === null) {
-      return NextResponse.json(
-        { error: "No questionnaires available" },
-        { status: 404 }
-      );
-    }
-    return NextResponse.json({ id });
+  const token = request.cookies.get("anonymous_token")?.value ?? null;
+  const admin = createAdminClient();
+  if (!admin) return NextResponse.json({ id: FIRST_SET });
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let personId: string | null = null;
+  if (user) {
+    const { data: self } = await admin
+      .from("people")
+      .select("id")
+      .eq("owner_user_id", user.id)
+      .eq("is_self", true)
+      .maybeSingle();
+    personId = self?.id ?? null;
   }
 
-  const completedIds = await getCompletedIds(token);
-  const id = getRandomUncompletedId(completedIds);
-
-  if (id === null) {
-    return NextResponse.json({ error: "all_completed" }, { status: 404 });
-  }
-
-  return NextResponse.json({ id });
+  const previous = await findPreviousAttempt(admin, {
+    personId,
+    anonymousToken: personId ? null : token,
+  });
+  return NextResponse.json(
+    { id: nextQuestionnaireId(previous) },
+    { headers: { "Cache-Control": "no-store" } }
+  );
 }
